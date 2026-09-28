@@ -1,0 +1,208 @@
+/* ==========================================================================
+   AcadTrack design tokens — "Refined Navy"
+   Light values live on :root; dark values override under [data-theme="dark"].
+   ThemeContext sets document.documentElement[data-theme] to 'light' | 'dark'.
+   ========================================================================== */
+
+:root {
+  --font-heading: 'Lexend', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+
+  /* Brand */
+  --color-primary: #0B3B5C;
+  --color-primary-hover: #0E4A73;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-soft: #E7EFF5;
+
+  /* TopBar background — navy in light mode, matching primary; in dark mode
+     it drops to the same near-black as the page instead of the bright
+     primary blue, so structural chrome stays black and blue is reserved
+     for accents/CTAs (set below, under [data-theme='dark']). */
+  --color-header-bg: var(--color-primary);
+
+  /* Secondary brand accent — a vivid royal-blue gradient reserved for
+     standalone CTA buttons ("+ New order" style), kept apart from the
+     navy primary and the sky-blue info/accent tone. Same in both themes:
+     it's meant to read as one fixed brand color, not something that
+     adapts to light/dark. */
+  --color-secondary: #1750E0;
+  --color-secondary-light: #3B82F6;
+  --color-secondary-foreground: #FFFFFF;
+  --color-secondary-gradient: linear-gradient(90deg, #0C2E63 0%, #1750E0 55%, #3B82F6 100%);
+
+  /* Surfaces */
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Text */
+  --color-text: #0F172A;
+  --color-text-muted: #64748B;
+  --color-text-faint: #94A3B8;
+
+  /* Semantic */
+  --color-accent: #2563EB;
+  --color-accent-soft: #EFF4FF;
+  --color-success: #16A34A;
+  --color-success-soft: #EEFBF3;
+  --color-warning: #D97706;
+  --color-warning-soft: #FFF8EB;
+  --color-danger: #DC2626;
+  --color-danger-soft: #FEF2F2;
+  --color-info: #2563EB;
+  --color-info-soft: #EFF4FF;
+  --color-violet: #7C3AED;
+  --color-violet-soft: #F3EEFF;
+  --color-teal: #0D9488;
+  --color-teal-soft: #EBFAF8;
+
+  /* Nav "active" treatment — the royal-blue gradient in light mode; flips to
+     an inverted white pill in dark mode (matches the reference's high-contrast
+     look better than a mid-tone pill would against a near-black sidebar). */
+  --color-nav-active-bg: var(--color-secondary-gradient);
+  --color-nav-active-fg: var(--color-primary-foreground);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.10);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.35);
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme='dark'] {
+  --color-primary: #3B82F6;
+  --color-primary-hover: #5B9DFB;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-soft: #132038;
+  --color-header-bg: #0A0A0F;
+
+  /* True near-black ground, with cards lifted well above it — the old
+     navy-on-navy dark theme had almost no luminance gap between bg,
+     card and border, which read as flat and muddy. */
+  --color-bg: #08080C;
+  --color-surface: #16161C;
+  --color-surface-muted: #1F1F27;
+  --color-border: #2A2A34;
+  --color-border-strong: #3C3C48;
+
+  --color-text: #F5F5F7;
+  --color-text-muted: #A3A3AE;
+  --color-text-faint: #71717E;
+
+  --color-accent: #38BDF8;
+  --color-accent-soft: #10202B;
+  --color-success: #34D399;
+  --color-success-soft: #0F2A20;
+  --color-warning: #FBBF24;
+  --color-warning-soft: #2E2409;
+  --color-danger: #F87171;
+  --color-danger-soft: #2E1515;
+  --color-info: #38BDF8;
+  --color-info-soft: #10202B;
+  --color-violet: #A78BFA;
+  --color-violet-soft: #1B1730;
+  --color-teal: #2DD4BF;
+  --color-teal-soft: #0B211E;
+
+  --color-nav-active-bg: #FFFFFF;
+  --color-nav-active-fg: #0A0A0F;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  margin: 0;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-body);
+}
+
+button {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes at-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes at-spin {
+  to { transform: rotate(360deg); }
+}
+
+.at-animate-in {
+  animation: at-fade-in 220ms var(--ease) both;
+}
+
+.at-spinner {
+  animation: at-spin 800ms linear infinite;
+}
+
+/* Utility: consistent focus ring for elements styled entirely inline */
+.at-focusable:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
